@@ -1,0 +1,238 @@
+
+=== 1. Список таблиц базы pp05_v01 ===
+
+=== Таблицы и представления ===
+[
+  {
+    "TABLE_NAME": "customers"
+  },
+  {
+    "TABLE_NAME": "material_norms"
+  },
+  {
+    "TABLE_NAME": "materials"
+  },
+  {
+    "TABLE_NAME": "operation_norms"
+  },
+  {
+    "TABLE_NAME": "operations"
+  },
+  {
+    "TABLE_NAME": "order_audit"
+  },
+  {
+    "TABLE_NAME": "order_lines"
+  },
+  {
+    "TABLE_NAME": "orders"
+  },
+  {
+    "TABLE_NAME": "production_orders"
+  },
+  {
+    "TABLE_NAME": "products"
+  },
+  {
+    "TABLE_NAME": "users"
+  },
+  {
+    "TABLE_NAME": "v_order_cost"
+  },
+  {
+    "TABLE_NAME": "v_product_cost"
+  }
+]
+
+=== 2. Заказчики после --init (шесть записей, строковые коды, пустой ИНН) ===
+
+=== customers ===
+[
+  {
+    "id": "000000001",
+    "name": "ООО \"Поставка\"",
+    "address": "г.Пятигорск",
+    "inn": ""
+  },
+  {
+    "id": "000000002",
+    "name": "ООО \"Кинотеатр Квант\"",
+    "address": "г. Железноводск, ул. Мира, 123",
+    "inn": "26320045123"
+  },
+  {
+    "id": "000000003",
+    "name": "ООО \"Ромашка\"",
+    "address": "г. Омск, ул. Строителей, 294",
+    "inn": "4140784214"
+  },
+  {
+    "id": "000000008",
+    "name": "ООО \"Новый JDTO\"",
+    "address": "г. Железноводсу",
+    "inn": "26320045111"
+  },
+  {
+    "id": "000000009",
+    "name": "ООО \"Ипподром\"",
+    "address": "г. Уфа, ул. Набережная,  37",
+    "inn": "5874045632"
+  },
+  {
+    "id": "000000010",
+    "name": "ООО \"Ассоль\"",
+    "address": "г. Калуга, ул. Пушкина, 94",
+    "inn": "2629011278"
+  }
+]
+
+=== 3. Повторный импорт customers.json (дубликатов нет) ===
+Прочитано: 6; строк в БД: 6
+
+=== 4. v_product_cost: материалы и операции агрегированы раздельно ===
+
+=== v_product_cost ===
+[
+  {
+    "id": 1,
+    "name": "Модуль производственный V01",
+    "material_cost": 5024.7480000000,
+    "operation_cost": 2368.5000000000
+  },
+  {
+    "id": 2,
+    "name": "Комплект V01",
+    "material_cost": 240.0000000000,
+    "operation_cost": 115.0000000000
+  }
+]
+
+=== 5. Контрпример: прямое соединение норм даёт 26916.744 вместо 7393.248 ===
+
+=== Прямой JOIN по двум таблицам норм ===
+[
+  {
+    "wrong_unit_cost": 26916.7440000000
+  }
+]
+
+=== 6. Количество заказов до ошибочного CALL ===
+
+=== orders ===
+[
+  {
+    "count": 5
+  }
+]
+
+=== 7. Ошибочный CALL sp_create_order с изделием 99999: строка отклонена, заголовок откатан ===
+
+=== Ожидаемая ошибка внешнего ключа ===
+Ошибка SQL: Cannot add or update a child row: a foreign key constraint fails (`pp05_v01`.`order_lines`, CONSTRAINT `order_lines_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`))
+
+=== 8. Количество заказов после ошибочного CALL (не изменилось) ===
+
+=== orders ===
+[
+  {
+    "count": 5
+  }
+]
+
+=== 9. v_order_cost для заказа 3 (2 шт изделия 1) ===
+
+=== v_order_cost ===
+[
+  {
+    "id": 3,
+    "customer": "ООО \"Кинотеатр Квант\"",
+    "status": "В производстве",
+    "total": 14786.50
+  }
+]
+
+=== 10. Заказ на производство, созданный процедурой смены статуса ===
+
+=== production_orders ===
+[
+  {
+    "id": 1,
+    "order_id": 3,
+    "launch_date": "2026-12-19T00:00:00",
+    "department": "Основное подразделение"
+  }
+]
+
+=== 11. Журнал изменений заказа 3: создание и смена статуса записаны триггерами ===
+
+=== order_audit ===
+[
+  {
+    "id": 3,
+    "order_id": 3,
+    "old_status": null,
+    "new_status": "Новый",
+    "changed_at": "2026-12-19T04:28:33"
+  },
+  {
+    "id": 5,
+    "order_id": 3,
+    "old_status": "Новый",
+    "new_status": "В производстве",
+    "changed_at": "2026-12-19T04:28:35"
+  }
+]
+
+=== 12. Роль чтения pp05_reader: текущая учётная запись и роль ===
+
+=== CURRENT_USER, CURRENT_ROLE ===
+[
+  {
+    "user": "pp05_reader@%",
+    "role": "`pp05_read`@`%`"
+  }
+]
+
+=== 13. Роль чтения: SELECT разрешён ===
+
+=== products ===
+[
+  {
+    "count": 2
+  }
+]
+
+=== 14. Роль чтения: UPDATE отклонён СУБД ===
+
+=== Ожидаемый отказ СУБД ===
+Ошибка SQL: UPDATE command denied to user 'pp05_reader'@'172.20.0.1' for table 'products'
+
+=== 15. Роль записи pp05_writer: та же команда UPDATE разрешена ===
+
+=== CURRENT_USER, CURRENT_ROLE ===
+[
+  {
+    "user": "pp05_writer@%",
+    "role": "`pp05_write`@`%`"
+  }
+]
+
+=== UPDATE ===
+[]
+
+=== 16. Роль владельца pp05_owner: административные права на учебную БД ===
+
+=== SHOW GRANTS ===
+[
+  {
+    "Grants for pp05_owner@%": "GRANT USAGE ON *.* TO `pp05_owner`@`%`"
+  },
+  {
+    "Grants for pp05_owner@%": "GRANT ALL PRIVILEGES ON `pp05_v01`.* TO `pp05_owner`@`%`"
+  },
+  {
+    "Grants for pp05_owner@%": "GRANT `pp05_admin`@`%` TO `pp05_owner`@`%`"
+  }
+]
+
+Журнал сформирован: 2026-12-19 07:35:05

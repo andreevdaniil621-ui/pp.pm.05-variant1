@@ -1,0 +1,113 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="Заказы" id="sheet-Заказы">
+    <mxGraphModel dx="1123" dy="794" grid="0" page="1" pageWidth="1123" pageHeight="794">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="e2" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;customers&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id VARCHAR(32)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;name VARCHAR(200) NOT NULL&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;inn VARCHAR(32) NULL&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;address VARCHAR(300)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;phone VARCHAR(80)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;kind VARCHAR(80)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="46" y="84" width="268" height="166" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;orders&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id INT AUTO_INCREMENT&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;customer_id VARCHAR(32)&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;created_by INT&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;status ENUM · три статуса&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;created_at TIMESTAMP&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="420" y="84" width="268" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;order_lines&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;order_id INT&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;product_id INT&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;quantity INT CHECK &amp;gt; 0&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="806" y="84" width="268" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;production_orders&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id INT AUTO_INCREMENT&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;FK UQ&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;order_id INT UNIQUE&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;launch_date DATE&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;department VARCHAR(160)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="420" y="470" width="268" height="126" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6" value="1 : N" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e2" target="e3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7" value="1 : N" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e3" target="e4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r8" value="1 : 0..1" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e3" target="e5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t9" value="customers — заказчик (организация или лицо).&lt;br&gt;PK строковый: ведущие нули кода сохраняются.&lt;br&gt;inn может быть пустым, поэтому первичным ключом не является." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#606773;fillColor=#F7F7F9;strokeColor=#DFE1E5;" vertex="1" parent="1">
+          <mxGeometry x="46" y="300" width="340" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t10" value="production_orders.order_id — UNIQUE: у заказа покупателя&lt;br&gt;не более одного заказа на производство.&lt;br&gt;order_lines — строки заказа, составной PK (order_id, product_id)." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#606773;fillColor=#F7F7F9;strokeColor=#DFE1E5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="630" width="400" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t11" value="journal order_audit&lt;br&gt;показан на листе&lt;br&gt;«Доступ и аудит»." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#606773;fillColor=#F7F7F9;strokeColor=#DFE1E5;" vertex="1" parent="1">
+          <mxGeometry x="806" y="232" width="270" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Спецификация" id="sheet-Спецификация">
+    <mxGraphModel dx="1123" dy="794" grid="0" page="1" pageWidth="1123" pageHeight="794">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="e2" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;products&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id INT&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;UQ&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;code VARCHAR(40) UNIQUE&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;name VARCHAR(200) NOT NULL&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="46" y="84" width="268" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;materials&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id INT&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;name VARCHAR(200) NOT NULL&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;unit VARCHAR(30) NOT NULL&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;price DECIMAL(14,4) ≥ 0&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="46" y="300" width="268" height="126" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;operations&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id INT&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;name VARCHAR(200) NOT NULL&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;rate_hour DECIMAL(14,4) ≥ 0&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="46" y="560" width="268" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;material_norms&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;product_id INT&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;material_id INT&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;norm DECIMAL(14,6) &amp;gt; 0&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="470" y="210" width="268" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;operation_norms&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;product_id INT&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;operation_id INT&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;hours DECIMAL(14,6) &amp;gt; 0&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="470" y="540" width="268" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7" value="1 : N" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e2" target="e5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r8" value="1 : N" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e3" target="e5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r9" value="1 : N" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e2" target="e6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r10" value="1 : N" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e4" target="e6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t11" value="Спецификация связывает изделие&lt;br&gt;с материалами и операциями.&lt;br&gt;Норма зависит от всей пары,&lt;br&gt;поэтому PK составной:&lt;br&gt;(product_id, material_id)&lt;br&gt;и (product_id, operation_id)." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#606773;fillColor=#F7F7F9;strokeColor=#DFE1E5;" vertex="1" parent="1">
+          <mxGeometry x="790" y="84" width="300" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t12" value="Наименование и цена материала&lt;br&gt;хранятся только в materials,&lt;br&gt;ставка — только в operations.&lt;br&gt;В нормах нет дублирования&lt;br&gt;справочных данных (3НФ)." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#606773;fillColor=#F7F7F9;strokeColor=#DFE1E5;" vertex="1" parent="1">
+          <mxGeometry x="790" y="300" width="300" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Доступ и аудит" id="sheet-Доступ и аудит">
+    <mxGraphModel dx="1123" dy="794" grid="0" page="1" pageWidth="1123" pageHeight="794">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="e2" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;users&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id INT AUTO_INCREMENT&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;UQ&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;login VARCHAR(64) UNIQUE&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;password_hash VARCHAR(300)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;full_name VARCHAR(160)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;role ENUM(Administrator, User)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;failed_attempts INT 0..3&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;blocked BOOLEAN&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="46" y="84" width="268" height="186" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;order_audit&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id INT AUTO_INCREMENT&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;order_id INT — без FK&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;old_status VARCHAR(30) NULL&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;new_status VARCHAR(30) NOT NULL&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;changed_at TIMESTAMP&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="700" y="84" width="268" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;&lt;font style=&quot;font-size:14px&quot;&gt;orders&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;PK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;id INT&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:10px&quot; color=&quot;#ed131c&quot;&gt;FK&lt;/font&gt;&lt;/b&gt; &lt;font style=&quot;font-size:11px&quot;&gt;created_by INT&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=#1C1C1C;fontColor=#1C1C1C;" vertex="1" parent="1">
+          <mxGeometry x="380" y="430" width="268" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5" value="N : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e4" target="e2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;labelBackgroundColor=#FFFFFF;fontSize=10;" edge="1" parent="1" source="e4" target="e3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t7" value="users — учётные записи приложения.&lt;br&gt;Пароль хранится только как PBKDF2-хеш&lt;br&gt;со случайной солью.&lt;br&gt;failed_attempts и blocked — состояние&lt;br&gt;входа, оно сохраняется в БД." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#606773;fillColor=#F7F7F9;strokeColor=#DFE1E5;" vertex="1" parent="1">
+          <mxGeometry x="46" y="560" width="310" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t8" value="order_audit — журнал событий заказа.&lt;br&gt;tr_order_created пишет создание,&lt;br&gt;tr_order_status — смену статуса.&lt;br&gt;FK на orders намеренно отсутствует:&lt;br&gt;исторический код сохраняется после&lt;br&gt;удаления заказа." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#606773;fillColor=#F7F7F9;strokeColor=#DFE1E5;" vertex="1" parent="1">
+          <mxGeometry x="700" y="560" width="345" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="t9" value="orders показан повторно только как&lt;br&gt;источник внешних ключей (лист «Заказы»):&lt;br&gt;orders.created_by → users.id,&lt;br&gt;orders.id → order_audit.order_id." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#606773;fillColor=#F7F7F9;strokeColor=#DFE1E5;" vertex="1" parent="1">
+          <mxGeometry x="380" y="620" width="300" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
